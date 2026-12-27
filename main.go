@@ -1,6 +1,11 @@
 package main
 
-import "errors"
+import (
+	"encoding/json"
+	"errors"
+	"log"
+	"net/http"
+)
 
 type Entry struct {
 	AccountID int64  `json:"account_id"`
@@ -41,4 +46,24 @@ func validate(t Transaction) error {
 	return nil
 }
 
-func main() {}
+func createTransaction(w http.ResponseWriter, r *http.Request) {
+	var transaction Transaction
+	err := json.NewDecoder(r.Body).Decode(&transaction)
+
+	if err != nil {
+		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	if err := validate(transaction); err != nil {
+		http.Error(w, "invalid transaction", http.StatusUnprocessableEntity)
+		return
+	}
+
+	w.WriteHeader(http.StatusCreated)
+}
+
+func main() {
+	http.HandleFunc("POST /transactions", createTransaction)
+	log.Fatal(http.ListenAndServe("localhost:8080", nil))
+}

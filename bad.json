@@ -1,0 +1,7 @@
+{
+  "description": "Zakat from Ahmad",
+  "entries": [
+    { "account_id": 1, "direction": "debit", "amount": 100000 },
+    { "account_id": 2, "direction": "credit", "amount": 90000 }
+  ]
+}
