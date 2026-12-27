@@ -21,7 +21,7 @@ func validate(t Transaction) error {
 
 	for _, entry := range t.Entries {
 		if entry.Amount <= 0 {
-			return errors.New("entry must be non-negative")
+			return errors.New("entry must be greater than zero")
 		}
 
 		switch entry.Direction {
